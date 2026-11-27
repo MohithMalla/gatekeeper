@@ -328,7 +328,21 @@ export const RequestsPage: React.FC = () => {
                       {req.reason}
                     </td>
                     <td className="px-5 py-3.5 whitespace-nowrap">
-                      <RequestStatusBadge status={req.status} />
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <RequestStatusBadge status={req.status} />
+                        {req.grant?.status === 'REVOKED' && (
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 border border-rose-300 flex items-center gap-1">
+                            <XCircle className="h-3 w-3 text-rose-600" />
+                            <span>Revoked</span>
+                          </span>
+                        )}
+                        {req.grant?.status === 'EXPIRED' && (
+                          <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                            Expired
+                          </span>
+                        )}
+                      </div>
+
                       {/* High-Risk 2-Supervisor Quorum Progress Mini-Stepper (R2) */}
                       {req.asset?.risk_level === 'HIGH' && (
                         <div className="mt-1.5 flex items-center gap-1.5">
@@ -347,16 +361,47 @@ export const RequestsPage: React.FC = () => {
                           </span>
                         </div>
                       )}
+
+                      {/* Associated Grant Status Link */}
                       {req.status === 'APPROVED' && (
-                        <div className="mt-1">
-                          <Link
-                            to="/grants"
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition-colors shadow-2xs"
-                          >
-                            <KeyRound className="h-3 w-3 text-emerald-600" />
-                            <span>Live Countdown →</span>
-                          </Link>
+                        <div className="mt-1.5">
+                          {req.grant?.status === 'REVOKED' ? (
+                            <Link
+                              to="/grants"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[10px] font-bold transition-colors shadow-2xs"
+                            >
+                              <XCircle className="h-3 w-3 text-rose-600" />
+                              <span>Grant Revoked (View) →</span>
+                            </Link>
+                          ) : req.grant?.status === 'EXPIRED' ? (
+                            <Link
+                              to="/grants"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-[10px] font-semibold transition-colors"
+                            >
+                              <Clock className="h-3 w-3 text-slate-500" />
+                              <span>Grant Expired (View) →</span>
+                            </Link>
+                          ) : req.grant?.status === 'SCHEDULED' ? (
+                            <Link
+                              to="/grants"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[10px] font-bold transition-colors"
+                            >
+                              <Clock className="h-3 w-3 text-blue-600" />
+                              <span>Scheduled Grant →</span>
+                            </Link>
+                          ) : (
+                            <Link
+                              to="/grants"
+                              onClick={(e) => e.stopPropagation()}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[10px] font-bold transition-colors shadow-2xs"
+                            >
+                              <KeyRound className="h-3 w-3 text-emerald-600" />
+                              <span>Live Countdown →</span>
+                            </Link>
+                          )}
                         </div>
                       )}
                     </td>
@@ -571,6 +616,70 @@ export const RequestsPage: React.FC = () => {
                 <p className="font-medium text-slate-700 mt-0.5">{selectedRequest.reason}</p>
               </div>
             </div>
+
+            {/* Live Grant Status Banner (Clarifies Grant Revocation / Expiration vs Approval) */}
+            {selectedRequest.grant && (
+              <div
+                className={`mb-4 p-3.5 rounded-xl border text-xs ${
+                  selectedRequest.grant.status === 'REVOKED'
+                    ? 'bg-rose-50/80 border-rose-200 text-rose-900'
+                    : selectedRequest.grant.status === 'EXPIRED'
+                    ? 'bg-slate-100 border-slate-200 text-slate-800'
+                    : selectedRequest.grant.status === 'ACTIVE'
+                    ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
+                    : 'bg-blue-50/80 border-blue-200 text-blue-900'
+                }`}
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="font-bold flex items-center gap-1.5">
+                    {selectedRequest.grant.status === 'REVOKED' ? (
+                      <>
+                        <XCircle className="h-4 w-4 text-rose-600" />
+                        <span>Rule R4 Enforcement: Active Grant Revoked</span>
+                      </>
+                    ) : selectedRequest.grant.status === 'EXPIRED' ? (
+                      <>
+                        <Clock className="h-4 w-4 text-slate-600" />
+                        <span>Rule R3 Enforcement: Access Window Expired</span>
+                      </>
+                    ) : selectedRequest.grant.status === 'ACTIVE' ? (
+                      <>
+                        <KeyRound className="h-4 w-4 text-emerald-600" />
+                        <span>Live Access Active</span>
+                      </>
+                    ) : (
+                      <>
+                        <Clock className="h-4 w-4 text-blue-600" />
+                        <span>Scheduled for Future Access Window</span>
+                      </>
+                    )}
+                  </span>
+                  <Link
+                    to="/grants"
+                    className="text-[11px] font-semibold underline hover:no-underline"
+                  >
+                    View in Grants →
+                  </Link>
+                </div>
+                {selectedRequest.grant.status === 'REVOKED' && (
+                  <div>
+                    <p className="text-[11px] text-rose-700">
+                      Access was terminated early by <strong>{selectedRequest.grant.revoked_by_user?.full_name || 'Plant Supervisor'}</strong>.
+                    </p>
+                    {selectedRequest.grant.revocation_reason && (
+                      <p className="mt-1 text-[11px] font-mono bg-rose-100/70 p-1.5 rounded border border-rose-200 text-rose-800">
+                        Revocation Reason: {selectedRequest.grant.revocation_reason}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {selectedRequest.grant.status === 'EXPIRED' && (
+                  <p className="text-[11px] text-slate-600">
+                    The scheduled access window has ended. The vendor can no longer access this asset.
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* High-Risk Multi-Supervisor Visualizer (R2) */}
             {selectedRequest.asset?.risk_level === 'HIGH' && (

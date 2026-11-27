@@ -130,12 +130,22 @@ export async function listRequests(req: AuthenticatedRequest, res: Response): Pr
   // Sort by created_at desc
   requests.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
 
-  console.log(`[HTTP GET /api/requests] User: ${user.email} (${user.role}) - Returning ${requests.length} requests`);
+  // Attach associated grant to each request so frontend can display live grant status
+  const allGrants = Array.from(dbStore.grants.values());
+  const enrichedRequests = requests.map((r) => {
+    const grant = allGrants.find((g) => g.request_id === r.id);
+    return {
+      ...r,
+      grant,
+    };
+  });
+
+  console.log(`[HTTP GET /api/requests] User: ${user.email} (${user.role}) - Returning ${enrichedRequests.length} requests`);
 
   res.json({
     success: true,
-    requests,
-    total: requests.length,
+    requests: enrichedRequests,
+    total: enrichedRequests.length,
   });
 }
 
@@ -174,11 +184,14 @@ export async function getRequestById(req: AuthenticatedRequest, res: Response): 
     .filter((a) => a.request_id === request.id)
     .sort((a, b) => a.step_number - b.step_number);
 
+  const grant = Array.from(dbStore.grants.values()).find((g) => g.request_id === request.id);
+
   res.json({
     success: true,
     request: {
       ...request,
       approvals,
+      grant,
     },
   });
 }

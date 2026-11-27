@@ -50,6 +50,7 @@ export interface AccessRequest {
   vendor?: Profile;
   asset?: Asset;
   approvals?: Approval[];
+  grant?: Grant;
 }
 
 export interface Approval {
