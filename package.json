@@ -1,0 +1,25 @@
+{
+  "name": "gatekeeper",
+  "version": "1.0.0",
+  "description": "GateKeeper - Controlled, Time-Limited Asset Access Management for KVWB",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start:backend": "npm --prefix backend run dev",
+    "start:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "test": "npm --prefix backend run test"
+  },
+  "keywords": [
+    "access-management",
+    "security",
+    "supabase",
+    "rbac",
+    "kvwb"
+  ],
+  "author": "Skopia AI Internship Candidate",
+  "license": "MIT"
+}
