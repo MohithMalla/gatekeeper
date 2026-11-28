@@ -617,6 +617,41 @@ Test Files  9 passed (9)
 
 ---
 
+## ⚖️ Key Architectural Decisions & Trade-Offs
+
+| Decision | Alternative Considered | Why This Choice Won (Trade-off) |
+| :--- | :--- | :--- |
+| **Pure Functional `decide()` Engine** | Embedding logic inside Express route handlers | **Trade-off:** Writing pure data transformations takes initial boilerplate, but guarantees 100% deterministic unit testing without database mocks or network flakiness. Essential for safety-critical logic. |
+| **Zero-ORM (Native SQL)** | Prisma or Drizzle ORM | **Trade-off:** Manual SQL queries and interface typing require discipline, but eliminate hidden sub-query latency, unexpected join allocations, and connection pool exhaustion in industrial telemetry paths. |
+| **PostgreSQL Partial Unique Index** | Application-level mutex/locks | **Trade-off:** Database constraints fail fast with `23505` unique violations, eliminating race conditions across horizontally scaled backend replicas where in-memory application mutexes fail. |
+| **Server-Authoritative Clock Sweeper** | Client-driven expiration triggers | **Trade-off:** A background 10-second polling sweep uses minimal CPU, but prevents malicious clients from manipulating local system time to artificially keep access grants alive. |
+| **JWT with Server State Validation** | Stateless self-contained JWTs | **Trade-off:** Inspecting grant status in DB on protected operations incurs a fast indexed lookup, but allows immediate instantaneous revocation (R4) without waiting for token TTL expiration. |
+
+---
+
+## 🔮 What We'd Do Next (Future Roadmap)
+
+1. **Hardware-Enforced Network Micro-Segmentation (802.1X / WireGuard Dynamic Peers):**
+   - Translate active `access_grants` into dynamic, ephemeral WireGuard cryptographic peers or SDN OpenFlow firewall rules, routing traffic solely to the target PLC IP (`192.168.1.107`) and dropping all other packets at the switch level.
+2. **Hardware Security Key MFA (FIDO2 / WebAuthn):**
+   - Require supervisors (Asha and Joel) to tap a physical YubiKey when signing high-risk approvals (`PLC-07`, `HMI-02`), preventing session hijacking or compromised browser credentials from forging approvals.
+3. **Automated Modbus/TCP & CIP Deep Packet Inspection (DPI):**
+   - Deploy an inline eBPF filter inspecting PLC function codes. Even inside an active grant window, block dangerous commands (e.g. `Force Listen Only`, `Diagnostic Reset`, or setpoints outside $[0.5, 2.5]\text{ mg/L}$).
+4. **Offline Resilient Edge Agent:**
+   - In the event of a wide-area network (WAN) loss between KVWB and the cloud, an on-premise GateKeeper Edge Node evaluates cached supervisor public keys and maintains local emergency access logs.
+
+---
+
+## 🤖 AI Tooling Disclosure & Notes
+
+In accordance with Skopia AI's submission guidelines, AI tools (Google Antigravity & Claude Code) were leveraged transparently as engineering accelerators:
+* **Architecture & Test Generation:** Used to brainstorm edge cases and generate comprehensive Vitest test matrices for boundary conditions (e.g., self-approval attempts, off-nominal duration requests, duplicate supervisor sign-offs).
+* **OT Cyber-Physical Threat Modeling:** Accelerated mapping of water treatment physical consequences (cavitation dynamics, hydraulic water hammer shockwave equations, and chlorine stoichiometry) against IEC 62443 and NIST SP 800-82 guidelines.
+* **Refactoring & Documentation:** Assisted in formatting clear Mermaid sequence diagrams and structuring clean, developer-friendly documentation.
+* **Human Validation:** All SQL queries, state machine transitions, and TypeScript types were manually validated and tested against the live Supabase PostgreSQL database.
+
+---
+
 ## 📬 Candidate Submission Details
 
 * **Candidate Name:** Mohithsai Malla
