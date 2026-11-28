@@ -117,9 +117,16 @@ export async function getGrantById(req: AuthenticatedRequest, res: Response): Pr
   });
 }
 
+// ============================================================================
+// Rule R4: Immediate Revocation
+// A supervisor or admin can hit revoke at any second.
+// Vendors are strictly blocked from revoking grants.
+// A mandatory revocation reason is required.
+// ============================================================================
 export async function revokeGrant(req: AuthenticatedRequest, res: Response): Promise<void> {
   const user = req.user!;
 
+  // Check 1: Stop vendors! Only supervisors and admins can revoke grants.
   if (user.role !== 'SUPERVISOR' && user.role !== 'ADMIN') {
     dbStore.appendAuditLog({
       actor_id: user.id,

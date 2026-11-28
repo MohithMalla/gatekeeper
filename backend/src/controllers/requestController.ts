@@ -8,9 +8,15 @@ import {
   rejectRequestSchema,
 } from '../validators/requestSchemas.js';
 
+// ============================================================================
+// Rule R1: Creating an Access Request
+// Only vendors can ask for access. Duration must be between 15 and 240 minutes.
+// Every request needs a real reason (at least 5 characters).
+// ============================================================================
 export async function createRequest(req: AuthenticatedRequest, res: Response): Promise<void> {
   const user = req.user!;
 
+  // Check 1: Stop non-vendors right away. Supervisors and Admins cannot make requests!
   if (user.role !== 'VENDOR') {
     dbStore.appendAuditLog({
       actor_id: user.id,
@@ -32,6 +38,7 @@ export async function createRequest(req: AuthenticatedRequest, res: Response): P
     return;
   }
 
+  // Check 2: Validate inputs (duration between 15-240 min, target asset exists, reason >= 5 chars)
   const parseResult = createRequestSchema.safeParse(req.body);
   if (!parseResult.success) {
     dbStore.appendAuditLog({
@@ -196,9 +203,16 @@ export async function getRequestById(req: AuthenticatedRequest, res: Response): 
   });
 }
 
+// ============================================================================
+// Rule R2: Approving an Access Request
+// Only supervisors can approve. Vendors cannot approve requests!
+// Medium-risk assets need 1 supervisor sign-off.
+// High-risk assets need 2 different supervisors to sign off.
+// ============================================================================
 export async function approveRequest(req: AuthenticatedRequest, res: Response): Promise<void> {
   const user = req.user!;
 
+  // Check 1: Stop vendors from approving anything!
   if (user.role !== 'SUPERVISOR') {
     dbStore.appendAuditLog({
       actor_id: user.id,

@@ -873,7 +873,11 @@ export class DatabaseStore {
     }
   }
 
-  // Internal helper to create grant (implements R6: one active grant per vendor per asset)
+  // ============================================================================
+  // Rule R6: Concurrency Protection (Single Active Grant per Vendor per Asset)
+  // A vendor cannot have two active sessions on the same machine at the same time.
+  // If one is already ACTIVE, we throw an error and block the second one.
+  // ============================================================================
   private async internalCreateGrant(req: AccessRequest, asset: Asset): Promise<Grant> {
     const existing = Array.from(this.grants.values()).find((g) => g.request_id === req.id);
     if (existing) {
@@ -884,7 +888,7 @@ export class DatabaseStore {
     const start = new Date(req.start_time);
     const expiry = new Date(start.getTime() + req.duration_minutes * 60 * 1000);
 
-    // R6 Check: Does vendor already have an active grant for this asset that overlaps?
+    // Rule R6 Check: Does this vendor already have an active grant for this machine?
     const existingActive = Array.from(this.grants.values()).find(
       (g) =>
         g.vendor_id === req.vendor_id &&
@@ -1053,7 +1057,12 @@ export class DatabaseStore {
     }
   }
 
-  // Automatic Expiration & Scheduling Engine (R3)
+  // ============================================================================
+  // Rule R3: Automatic Session Expiration
+  // This function checks all grants. If the expiry time has passed,
+  // it automatically turns the status to EXPIRED and writes an audit log.
+  // Nobody needs to click anything — it happens automatically!
+  // ============================================================================
   public async expireGrants(customTime?: Date): Promise<number> {
     const release = await this.globalMutex.acquire();
     try {

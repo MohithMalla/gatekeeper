@@ -1,10 +1,10 @@
 /**
  * SKOPIA AI CASE STUDY · PART B1 — SOFTWARE DEVELOPER
- * Functional Policy Decision Engine
+ * Policy Decision Engine: decide(request, approver, now)
  *
- * Signature: decide(request, approver, now)
- * Returns allow or deny with an explanatory reason, enforcing Requirements R2 and R3.
- * Pure function with zero side-effects and zero database dependencies.
+ * This is a pure function. It has zero external dependencies and zero database calls.
+ * You give it a request, an approver, and the current time.
+ * It returns ALLOW or DENY with a clear reason, enforcing rules R2 and R3.
  */
 
 export type RiskLevel = 'MEDIUM' | 'HIGH';
@@ -45,16 +45,17 @@ export interface DecisionResult {
 }
 
 /**
- * Evaluates whether an access request can be approved by the given approver at the given time.
- * Enforces:
- *   - R2: Only supervisors can approve, never their own request, high-risk needs two distinct supervisors.
- *   - R3: Request time window must not have elapsed relative to `now`.
+ * Main decide function:
+ * Checks whether this approver can approve this request right now.
+ * Enforces Rule R2 (who can approve and 2-supervisor quorum)
+ * Enforces Rule R3 (cannot approve if time window already ended)
  */
 export function decide(
   request: DecisionRequest,
   approver: DecisionApprover,
   now: string | Date = new Date()
 ): DecisionResult {
+  // First, parse the current time safely
   const currentTime = new Date(now).getTime();
   if (isNaN(currentTime)) {
     return {
@@ -63,7 +64,7 @@ export function decide(
     };
   }
 
-  // 1. Enforce R2: Approver Role Check
+  // Check 1: Rule R2 - Only supervisors (or admins) can approve. Vendors cannot approve anything!
   if (approver.role !== 'SUPERVISOR' && approver.role !== 'ADMIN') {
     return {
       decision: 'DENY',
@@ -71,7 +72,7 @@ export function decide(
     };
   }
 
-  // 2. Enforce R2: Self-Approval Prohibition
+  // Check 2: Rule R2 - You cannot approve your own request (no self-approval)
   const isSameId = approver.id === request.vendor_id;
   const isSameEmail =
     request.vendor_email &&
@@ -85,7 +86,7 @@ export function decide(
     };
   }
 
-  // 3. Enforce Current Request Lifecycle State
+  // Check 3: Check request status - Cannot approve if already rejected or already approved
   if (request.status === 'REJECTED') {
     return {
       decision: 'DENY',
@@ -100,7 +101,7 @@ export function decide(
     };
   }
 
-  // 4. Enforce R3: Window Expiry Check
+  // Check 4: Rule R3 - If the requested time window has already expired relative to "now", reject it!
   const startTime = new Date(request.start_time).getTime();
   if (isNaN(startTime)) {
     return {
@@ -119,7 +120,7 @@ export function decide(
     };
   }
 
-  // 5. Enforce R2: Duplicate Approval Prevention (Same supervisor cannot sign off twice)
+  // Check 5: Rule R2 - The same supervisor cannot approve twice (step 1 and step 2 must be different people)
   const priorApproval = request.approvals.find(
     (a) => a.supervisor_id === approver.id && a.decision === 'APPROVED'
   );
@@ -130,7 +131,7 @@ export function decide(
     };
   }
 
-  // 6. Enforce R2: Medium-Risk Assets (1 Approver Required)
+  // Check 6: Rule R2 - Medium-Risk Assets (like intake pumps PLC-03, PLC-05) only need 1 supervisor
   if (request.asset.risk_level === 'MEDIUM') {
     return {
       decision: 'ALLOW',
@@ -140,10 +141,11 @@ export function decide(
     };
   }
 
-  // 7. Enforce R2: High-Risk Assets (2 Distinct Approvers Required)
+  // Check 7: Rule R2 - High-Risk Assets (like chlorine dosing PLC-07 or main SCADA HMI-02) need 2 supervisors!
   if (request.asset.risk_level === 'HIGH') {
     const existingApprovedSteps = request.approvals.filter((a) => a.decision === 'APPROVED');
 
+    // Step 1: First supervisor signs off -> status becomes WAITING_FOR_SECOND_APPROVAL
     if (existingApprovedSteps.length === 0) {
       return {
         decision: 'ALLOW',
@@ -153,6 +155,7 @@ export function decide(
       };
     }
 
+    // Step 2: Second different supervisor signs off -> status becomes APPROVED, grant is issued!
     if (existingApprovedSteps.length === 1) {
       return {
         decision: 'ALLOW',
@@ -168,6 +171,7 @@ export function decide(
     };
   }
 
+  // Fallback for unknown risk level
   return {
     decision: 'DENY',
     reason: 'Unknown or unhandled risk level specification.',
