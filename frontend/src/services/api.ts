@@ -7,7 +7,8 @@ import {
   DashboardStats,
 } from '../types';
 
-const API_BASE = '/api';
+const envBase = (import.meta as any).env?.VITE_API_BASE_URL;
+const API_BASE = envBase ? `${envBase.replace(/\/$/, '')}/api` : '/api';
 
 class ApiClient {
   private getToken(): string | null {
