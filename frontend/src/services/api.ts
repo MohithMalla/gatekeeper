@@ -7,7 +7,10 @@ import {
   DashboardStats,
 } from '../types';
 
-const envBase = (import.meta as any).env?.VITE_API_BASE_URL;
+let envBase = (import.meta as any).env?.VITE_API_BASE_URL;
+if (envBase && typeof envBase === 'string' && !envBase.startsWith('http://') && !envBase.startsWith('https://')) {
+  envBase = `https://${envBase}`;
+}
 const API_BASE = envBase ? `${envBase.replace(/\/$/, '')}/api` : '/api';
 
 class ApiClient {
