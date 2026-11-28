@@ -67,10 +67,10 @@ export const AuditPage: React.FC = () => {
       </div>
 
       {/* Controls Bar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3 flex-1">
+      <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 flex-1">
           {/* Search */}
-          <div className="relative min-w-[260px]">
+          <div className="relative w-full sm:w-auto sm:min-w-[240px] flex-1">
             <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
@@ -80,52 +80,54 @@ export const AuditPage: React.FC = () => {
                 setSearch(e.target.value);
                 setPage(0);
               }}
-              className="w-full pl-9 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
+              className="w-full pl-9 pr-3 py-2 sm:py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white"
             />
           </div>
 
-          {/* Outcome Filter */}
-          <select
-            value={outcomeFilter}
-            onChange={(e) => {
-              setOutcomeFilter(e.target.value);
-              setPage(0);
-            }}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          >
-            <option value="">All Outcomes</option>
-            <option value="SUCCESS">Success</option>
-            <option value="DENIED">Denied / Refused</option>
-            <option value="FAILURE">Failure</option>
-          </select>
+          <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+            {/* Outcome Filter */}
+            <select
+              value={outcomeFilter}
+              onChange={(e) => {
+                setOutcomeFilter(e.target.value);
+                setPage(0);
+              }}
+              className="flex-1 sm:flex-initial text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 sm:py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <option value="">All Outcomes</option>
+              <option value="SUCCESS">Success</option>
+              <option value="DENIED">Denied / Refused</option>
+              <option value="FAILURE">Failure</option>
+            </select>
 
-          {/* Action Filter */}
-          <select
-            value={actionFilter}
-            onChange={(e) => {
-              setActionFilter(e.target.value);
-              setPage(0);
-            }}
-            className="text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-          >
-            <option value="">All Actions</option>
-            <option value="REQUEST_CREATED">REQUEST_CREATED</option>
-            <option value="REQUEST_APPROVED">REQUEST_APPROVED</option>
-            <option value="REQUEST_FIRST_APPROVAL">REQUEST_FIRST_APPROVAL</option>
-            <option value="REQUEST_SECOND_APPROVAL">REQUEST_SECOND_APPROVAL</option>
-            <option value="REQUEST_REJECTED">REQUEST_REJECTED</option>
-            <option value="GRANT_ACTIVATED">GRANT_ACTIVATED</option>
-            <option value="GRANT_EXPIRED">GRANT_EXPIRED</option>
-            <option value="GRANT_REVOKED">GRANT_REVOKED</option>
-            <option value="REQUEST_APPROVAL_ATTEMPT">REQUEST_APPROVAL_ATTEMPT (Denied)</option>
-            <option value="AUTH_LOGIN_SUCCESS">AUTH_LOGIN_SUCCESS</option>
-            <option value="AUTH_LOGIN_FAILED">AUTH_LOGIN_FAILED</option>
-          </select>
+            {/* Action Filter */}
+            <select
+              value={actionFilter}
+              onChange={(e) => {
+                setActionFilter(e.target.value);
+                setPage(0);
+              }}
+              className="flex-1 sm:flex-initial text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 sm:py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            >
+              <option value="">All Actions</option>
+              <option value="REQUEST_CREATED">REQUEST_CREATED</option>
+              <option value="REQUEST_APPROVED">REQUEST_APPROVED</option>
+              <option value="REQUEST_FIRST_APPROVAL">REQUEST_FIRST_APPROVAL</option>
+              <option value="REQUEST_SECOND_APPROVAL">REQUEST_SECOND_APPROVAL</option>
+              <option value="REQUEST_REJECTED">REQUEST_REJECTED</option>
+              <option value="GRANT_ACTIVATED">GRANT_ACTIVATED</option>
+              <option value="GRANT_EXPIRED">GRANT_EXPIRED</option>
+              <option value="GRANT_REVOKED">GRANT_REVOKED</option>
+              <option value="REQUEST_APPROVAL_ATTEMPT">REQUEST_APPROVAL_ATTEMPT (Denied)</option>
+              <option value="AUTH_LOGIN_SUCCESS">AUTH_LOGIN_SUCCESS</option>
+              <option value="AUTH_LOGIN_FAILED">AUTH_LOGIN_FAILED</option>
+            </select>
+          </div>
         </div>
 
         <button
           onClick={() => loadData()}
-          className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs flex items-center gap-1.5 font-semibold transition-colors shrink-0"
+          className="w-full sm:w-auto p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs flex items-center justify-center gap-1.5 font-semibold transition-colors shrink-0 cursor-pointer"
         >
           <RotateCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
           <span>Refresh Trail</span>
@@ -134,8 +136,12 @@ export const AuditPage: React.FC = () => {
 
       {/* Audit Table */}
       <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div className="md:hidden px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[11px] text-slate-500 flex items-center justify-between">
+          <span>📜 Audit Events Trail</span>
+          <span className="text-[10px] text-slate-400">↔️ Swipe to see all</span>
+        </div>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs">
+          <table className="w-full text-left text-xs min-w-[760px]">
             <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
               <tr>
                 <th className="px-5 py-3">Timestamp (IST)</th>
@@ -223,23 +229,24 @@ export const AuditPage: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-          <div>
+        <div className="px-4 sm:px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-slate-500">
+          <div className="text-center sm:text-left">
             Showing {logs.length > 0 ? page * pageSize + 1 : 0} to{' '}
             {Math.min((page + 1) * pageSize, total)} of {total} events
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <button
               onClick={() => setPage(Math.max(0, page - 1))}
               disabled={page === 0}
-              className="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors"
+              className="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
+            <span className="text-xs font-mono px-2">Page {page + 1}</span>
             <button
               onClick={() => setPage(page + 1)}
               disabled={(page + 1) * pageSize >= total}
-              className="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors"
+              className="p-1.5 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 transition-colors cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -249,26 +256,26 @@ export const AuditPage: React.FC = () => {
 
       {/* EVENT INSPECTOR MODAL */}
       {selectedLog && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-150 max-h-[90vh] flex flex-col">
+        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl border border-slate-200 relative animate-in fade-in zoom-in-95 duration-150 max-h-[92vh] flex flex-col">
             <button
               onClick={() => setSelectedLog(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600"
+              className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1"
             >
               <X className="h-5 w-5" />
             </button>
 
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-10 w-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700">
+            <div className="flex items-center gap-3 mb-4 pr-6">
+              <div className="h-10 w-10 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 shrink-0">
                 <FileText className="h-5 w-5" />
               </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900">Audit Event Details</h3>
-                <p className="text-xs font-mono text-slate-500">Event ID: {selectedLog.id}</p>
+              <div className="min-w-0">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900">Audit Event Details</h3>
+                <p className="text-xs font-mono text-slate-500 truncate">Event ID: {selectedLog.id}</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4 shrink-0">
               <div>
                 <span className="text-slate-400 block text-[11px]">Timestamp (IST)</span>
                 <span className="font-mono font-semibold text-slate-800">
@@ -281,7 +288,7 @@ export const AuditPage: React.FC = () => {
               </div>
               <div>
                 <span className="text-slate-400 block text-[11px]">Actor</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-slate-800 truncate block">
                   {selectedLog.actor_email || 'System'} ({selectedLog.actor_role})
                 </span>
               </div>
@@ -291,7 +298,7 @@ export const AuditPage: React.FC = () => {
               </div>
               <div>
                 <span className="text-slate-400 block text-[11px]">Target Type & ID</span>
-                <span className="font-mono text-slate-700">
+                <span className="font-mono text-slate-700 truncate block">
                   {selectedLog.target_type} • {selectedLog.target_id || 'N/A'}
                 </span>
               </div>
@@ -301,7 +308,7 @@ export const AuditPage: React.FC = () => {
                   {selectedLog.asset_tag || 'N/A'}
                 </span>
               </div>
-              <div className="col-span-2 pt-2 border-t border-slate-200">
+              <div className="sm:col-span-2 pt-2 border-t border-slate-200">
                 <span className="text-slate-400 block text-[11px]">Reason / Message</span>
                 <p className="text-slate-800 font-medium">{selectedLog.reason || 'None specified'}</p>
               </div>

@@ -109,12 +109,12 @@ export const DashboardPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-8 max-w-7xl mx-auto">
+    <div className="space-y-5 sm:space-y-8 max-w-7xl mx-auto">
       {/* Top Banner / Welcome */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-4 sm:p-6 border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <h2 className="text-xl font-extrabold text-slate-900 tracking-tight">
+          <div className="flex items-center gap-2 mb-1 flex-wrap">
+            <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
               Welcome back, {user?.full_name}
             </h2>
             <span className="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
@@ -128,11 +128,11 @@ export const DashboardPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           {isVendor && (
             <button
               onClick={() => navigate('/requests?action=new')}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs tracking-wide flex items-center gap-2 shadow-sm transition-all"
+              className="px-3.5 sm:px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs tracking-wide flex items-center gap-2 shadow-sm transition-all cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>New Access Request</span>
@@ -143,7 +143,7 @@ export const DashboardPage: React.FC = () => {
               setIsLoading(true);
               loadData();
             }}
-            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-xs transition-colors"
+            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200 text-xs transition-colors cursor-pointer"
             title="Refresh dashboard data"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
@@ -152,7 +152,7 @@ export const DashboardPage: React.FC = () => {
       </div>
 
       {/* KPI Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
         {/* Active Grants */}
         <div className="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
@@ -243,20 +243,20 @@ export const DashboardPage: React.FC = () => {
 
       {/* Autonomous SOC Threat Kill-Switch Panel (Rule R4 Enforcement Actuator) */}
       {(isSupervisor || isAdmin) && (
-        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-rose-950 rounded-2xl p-6 border border-rose-800/40 shadow-xl text-white relative overflow-hidden">
+        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-rose-950 rounded-2xl p-4 sm:p-6 border border-rose-800/40 shadow-xl text-white relative overflow-hidden">
           <div className="absolute top-0 right-0 p-8 opacity-10 pointer-events-none">
             <Radio className="h-44 w-44 text-rose-500 animate-pulse" />
           </div>
 
           <div className="relative z-10">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-rose-800/30">
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-rose-800/30">
+              <div className="flex items-start sm:items-center gap-3">
+                <div className="h-10 w-10 rounded-xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400 shrink-0 mt-0.5 sm:mt-0">
                   <ShieldAlert className="h-6 w-6" />
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="text-base font-extrabold tracking-tight text-white">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <h3 className="text-sm sm:text-base font-extrabold tracking-tight text-white">
                       Skopia AI Autonomous SOC — Threat Kill-Switch
                     </h3>
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/30 text-rose-300 border border-rose-500/50 flex items-center gap-1">
@@ -270,14 +270,14 @@ export const DashboardPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="text-right shrink-0">
+              <div className="text-left md:text-right shrink-0">
                 <span className="text-[11px] text-slate-400 block">Enforcement Standard</span>
                 <span className="text-xs font-mono font-semibold text-rose-300">IEC 62443 / NIST SP 800-82</span>
               </div>
             </div>
 
             {killSwitchAlert && (
-              <div className="mt-4 p-4 rounded-xl bg-rose-950/80 border border-rose-700 text-rose-200 text-xs flex items-start justify-between gap-3 animate-in fade-in">
+              <div className="mt-4 p-3.5 sm:p-4 rounded-xl bg-rose-950/80 border border-rose-700 text-rose-200 text-xs flex flex-col sm:flex-row sm:items-start justify-between gap-3 animate-in fade-in">
                 <div className="flex items-start gap-2.5">
                   <AlertOctagon className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />
                   <div>
@@ -289,14 +289,14 @@ export const DashboardPage: React.FC = () => {
                 </div>
                 <button
                   onClick={() => setKillSwitchAlert(null)}
-                  className="text-rose-400 hover:text-white text-xs font-bold px-2 py-1"
+                  className="self-end sm:self-auto text-rose-400 hover:text-white text-xs font-bold px-2 py-1"
                 >
                   Dismiss
                 </button>
               </div>
             )}
 
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+            <div className="mt-4 sm:mt-5 grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-4 items-end">
               <div>
                 <label className="block text-xs font-bold text-slate-300 mb-1.5">
                   Simulated OT Threat Scenario
@@ -353,9 +353,9 @@ export const DashboardPage: React.FC = () => {
       )}
 
       {/* Main Grid: Action Queue & Activity Chart */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-8">
         {/* Action Queue */}
-        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-sm p-6">
+        <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 sm:p-6">
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-slate-900 tracking-tight">
@@ -369,7 +369,7 @@ export const DashboardPage: React.FC = () => {
             </div>
             <button
               onClick={() => navigate('/requests')}
-              className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1"
+              className="text-xs font-semibold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 cursor-pointer"
             >
               <span>View All</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -388,10 +388,10 @@ export const DashboardPage: React.FC = () => {
                 <div
                   key={req.id}
                   onClick={() => navigate(`/requests?id=${req.id}`)}
-                  className="py-3.5 flex items-center justify-between hover:bg-slate-50/80 px-2 rounded-lg cursor-pointer transition-colors"
+                  className="py-3 flex flex-col sm:flex-row sm:items-center justify-between hover:bg-slate-50/80 px-2.5 rounded-lg cursor-pointer transition-colors gap-2"
                 >
-                  <div className="space-y-1 min-w-0 pr-4">
-                    <div className="flex items-center gap-2">
+                  <div className="space-y-1 min-w-0 pr-0 sm:pr-4">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-mono text-xs font-bold text-slate-900">
                         {req.asset?.tag}
                       </span>
@@ -401,12 +401,12 @@ export const DashboardPage: React.FC = () => {
                       <RiskBadge risk={req.asset?.risk_level || 'MEDIUM'} />
                     </div>
                     <p className="text-xs text-slate-600 truncate font-normal">{req.reason}</p>
-                    <div className="text-[11px] text-slate-400 flex items-center gap-3">
+                    <div className="text-[11px] text-slate-400 flex items-center gap-2 sm:gap-3 flex-wrap">
                       <span>Vendor: {req.vendor?.full_name} ({req.vendor?.organization})</span>
                       <span>Duration: {req.duration_minutes}m</span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 shrink-0">
+                  <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
                     <RequestStatusBadge status={req.status} />
                   </div>
                 </div>
@@ -416,7 +416,7 @@ export const DashboardPage: React.FC = () => {
         </div>
 
         {/* 7-Day Activity Chart */}
-        <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm p-6 flex flex-col">
+        <div className="bg-white rounded-xl border border-slate-200/80 shadow-sm p-4 sm:p-6 flex flex-col">
           <div className="mb-4">
             <h3 className="text-sm font-bold text-slate-900 tracking-tight">Access Activity</h3>
             <p className="text-xs text-slate-500">7-day requests & approvals</p>

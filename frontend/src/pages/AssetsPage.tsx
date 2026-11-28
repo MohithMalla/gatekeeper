@@ -32,23 +32,23 @@ export const AssetsPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
+    <div className="space-y-4 sm:space-y-6 max-w-7xl mx-auto">
       {/* Overview Banner */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 tracking-tight">KVWB Control Infrastructure</h2>
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">KVWB Control Infrastructure</h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Programmable Logic Controllers (PLCs) and Human-Machine Interfaces (HMIs) governing the Kestrel Valley drinking water plant.
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 shrink-0">
           <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
           <span>All 4 Assets Online</span>
         </div>
       </div>
 
       {/* Safety Policy Rule Explainer Card */}
-      <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2 shadow-2xs">
+      <div className="p-3.5 sm:p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2 shadow-2xs">
         <div className="font-bold text-slate-900 flex items-center gap-2 text-xs">
           <span>🛡️ Why Risk Levels Matter (Requirement R2):</span>
         </div>
@@ -69,17 +69,17 @@ export const AssetsPage: React.FC = () => {
       </div>
 
       {/* Asset Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
         {assets.map((asset) => (
           <div
             key={asset.id}
-            className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 flex flex-col justify-between hover:border-slate-300 transition-all group"
+            className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-6 flex flex-col justify-between hover:border-slate-300 transition-all group"
           >
             <div>
-              <div className="flex items-start justify-between gap-4 mb-3">
-                <div className="flex items-center gap-3">
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                   <div
-                    className={`h-11 w-11 rounded-xl flex items-center justify-center border font-mono font-bold text-sm ${
+                    className={`h-10 w-10 sm:h-11 sm:w-11 rounded-xl flex items-center justify-center border font-mono font-bold text-xs sm:text-sm shrink-0 ${
                       asset.risk_level === 'HIGH'
                         ? 'bg-rose-50 border-rose-200 text-rose-700'
                         : 'bg-blue-50 border-blue-200 text-blue-700'
@@ -87,8 +87,8 @@ export const AssetsPage: React.FC = () => {
                   >
                     {asset.tag}
                   </div>
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
+                  <div className="min-w-0">
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 group-hover:text-emerald-600 transition-colors truncate">
                       {asset.name}
                     </h3>
                     <div className="flex items-center gap-2 mt-0.5">
@@ -98,14 +98,16 @@ export const AssetsPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <RiskBadge risk={asset.risk_level} />
+                <div className="shrink-0">
+                  <RiskBadge risk={asset.risk_level} />
+                </div>
               </div>
 
               <p className="text-xs text-slate-600 leading-relaxed mb-4">{asset.description}</p>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-4 text-xs">
+            <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+              <div className="flex items-center gap-3 sm:gap-4 text-xs">
                 <div className="flex items-center gap-1.5">
                   <KeyRound className="h-3.5 w-3.5 text-emerald-600" />
                   <span className="text-slate-700 font-semibold">

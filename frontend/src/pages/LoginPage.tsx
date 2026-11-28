@@ -90,7 +90,7 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 text-slate-100 selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen bg-slate-950 flex flex-col justify-center py-6 px-4 sm:py-12 sm:px-6 lg:px-8 text-slate-100 selection:bg-emerald-500 selection:text-white">
       {/* Background radial glow */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none opacity-25">
         <div className="absolute -top-40 -right-40 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -99,23 +99,23 @@ export const LoginPage: React.FC = () => {
 
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
         <div className="flex justify-center items-center gap-3 mb-2">
-          <div className="h-12 w-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-500/10">
-            <ShieldCheck className="h-7 w-7" />
+          <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-lg shadow-emerald-500/10 shrink-0">
+            <ShieldCheck className="h-6 w-6 sm:h-7 sm:w-7" />
           </div>
           <div>
-            <span className="text-2xl font-black tracking-tight text-white">GATEKEEPER</span>
+            <span className="text-xl sm:text-2xl font-black tracking-tight text-white">GATEKEEPER</span>
             <span className="ml-2 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               SKOPIA AI
             </span>
           </div>
         </div>
-        <p className="text-center text-xs text-slate-400 font-medium max-w-sm mx-auto">
+        <p className="text-center text-xs text-slate-400 font-medium max-w-sm mx-auto px-2">
           Kestrel Valley Water Board • Industrial Asset Access Management
         </p>
       </div>
 
-      <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-        <div className="bg-slate-900/90 py-8 px-6 shadow-2xl rounded-2xl border border-slate-800 backdrop-blur-xl sm:px-10">
+      <div className="mt-5 sm:mt-6 sm:mx-auto sm:w-full sm:max-w-md relative z-10">
+        <div className="bg-slate-900/90 py-6 px-4 sm:py-8 sm:px-10 shadow-2xl rounded-2xl border border-slate-800 backdrop-blur-xl">
           {/* Incident reference notification */}
           <div className="mb-6 p-3 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-300 flex items-start gap-2.5">
             <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
@@ -202,16 +202,16 @@ export const LoginPage: React.FC = () => {
                   key={acc.email}
                   type="button"
                   onClick={() => handleQuickLogin(acc.email, acc.pass)}
-                  className="w-full text-left p-2.5 rounded-lg bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 transition-all flex items-center justify-between group"
+                  className="w-full text-left p-2.5 rounded-lg bg-slate-950/60 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 transition-all flex items-center justify-between group gap-2"
                 >
-                  <div>
-                    <div className="text-xs font-semibold text-slate-200 group-hover:text-white flex items-center gap-1.5">
+                  <div className="min-w-0 flex-1">
+                    <div className="text-xs font-semibold text-slate-200 group-hover:text-white flex items-center gap-1.5 flex-wrap">
                       <span>{acc.name}</span>
                       <span className="text-[10px] text-slate-400">({acc.tag})</span>
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono">{acc.email}</div>
+                    <div className="text-[11px] text-slate-400 font-mono truncate">{acc.email}</div>
                   </div>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${acc.badgeColor}`}>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded border shrink-0 ${acc.badgeColor}`}>
                     {acc.role}
                   </span>
                 </button>

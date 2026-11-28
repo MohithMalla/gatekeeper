@@ -26,17 +26,17 @@ export const SystemGuideModal: React.FC<SystemGuideModalProps> = ({ isOpen, onCl
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white shrink-0">
+        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+            <div className="h-9 w-9 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
               <BookOpen className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-base font-bold tracking-tight">GateKeeper Simple Guide</h2>
-              <p className="text-xs text-emerald-300/80 font-normal">Everything you need to know in plain English</p>
+              <h2 className="text-sm sm:text-base font-bold tracking-tight">GateKeeper Simple Guide</h2>
+              <p className="text-[11px] sm:text-xs text-emerald-300/80 font-normal">Everything you need to know in plain English</p>
             </div>
           </div>
           <button
@@ -48,21 +48,21 @@ export const SystemGuideModal: React.FC<SystemGuideModalProps> = ({ isOpen, onCl
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex border-b border-slate-200 bg-slate-50 px-6 shrink-0 text-xs font-semibold text-slate-600">
+        <div className="flex border-b border-slate-200 bg-slate-50 px-2 sm:px-6 shrink-0 text-xs font-semibold text-slate-600 overflow-x-auto">
           <button
             onClick={() => setActiveTab('overview')}
-            className={`py-3 px-3 border-b-2 transition-colors flex items-center gap-1.5 ${
+            className={`py-2.5 sm:py-3 px-2.5 sm:px-3 border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'overview'
                 ? 'border-emerald-600 text-emerald-700 font-bold bg-white'
                 : 'border-transparent hover:text-slate-900'
             }`}
           >
             <ShieldCheck className="h-4 w-4" />
-            <span>The Story & Purpose</span>
+            <span>Story & Purpose</span>
           </button>
           <button
             onClick={() => setActiveTab('roles')}
-            className={`py-3 px-3 border-b-2 transition-colors flex items-center gap-1.5 ${
+            className={`py-2.5 sm:py-3 px-2.5 sm:px-3 border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'roles'
                 ? 'border-emerald-600 text-emerald-700 font-bold bg-white'
                 : 'border-transparent hover:text-slate-900'
@@ -73,18 +73,18 @@ export const SystemGuideModal: React.FC<SystemGuideModalProps> = ({ isOpen, onCl
           </button>
           <button
             onClick={() => setActiveTab('rules')}
-            className={`py-3 px-3 border-b-2 transition-colors flex items-center gap-1.5 ${
+            className={`py-2.5 sm:py-3 px-2.5 sm:px-3 border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'rules'
                 ? 'border-emerald-600 text-emerald-700 font-bold bg-white'
                 : 'border-transparent hover:text-slate-900'
             }`}
           >
             <CheckCircle2 className="h-4 w-4" />
-            <span>The 6 Security Rules</span>
+            <span>6 Security Rules</span>
           </button>
           <button
             onClick={() => setActiveTab('simulation')}
-            className={`py-3 px-3 border-b-2 transition-colors flex items-center gap-1.5 ${
+            className={`py-2.5 sm:py-3 px-2.5 sm:px-3 border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               activeTab === 'simulation'
                 ? 'border-emerald-600 text-emerald-700 font-bold bg-white'
                 : 'border-transparent hover:text-slate-900'
@@ -96,7 +96,7 @@ export const SystemGuideModal: React.FC<SystemGuideModalProps> = ({ isOpen, onCl
         </div>
 
         {/* Content Body */}
-        <div className="p-6 overflow-y-auto space-y-4 text-xs text-slate-600 leading-relaxed">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4 text-xs text-slate-600 leading-relaxed">
           {activeTab === 'overview' && (
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-amber-50 border border-amber-200/80 flex items-start gap-3">
@@ -130,25 +130,25 @@ export const SystemGuideModal: React.FC<SystemGuideModalProps> = ({ isOpen, onCl
 
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                 <h4 className="font-bold text-slate-900 text-sm mb-2">What Each Page Does:</h4>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-slate-800 min-w-[120px]">📊 Dashboard:</span>
+                <ul className="space-y-2.5">
+                  <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                    <span className="font-bold text-slate-800 sm:min-w-[130px]">📊 Dashboard:</span>
                     <span>Bird's-eye view of active access keys, pending reviews, and plant safety status.</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-slate-800 min-w-[120px]">📝 Access Requests:</span>
+                  <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                    <span className="font-bold text-slate-800 sm:min-w-[130px]">📝 Access Requests:</span>
                     <span>Where vendors create new requests, and where supervisors approve or reject them.</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-slate-800 min-w-[120px]">🔑 Active Grants:</span>
+                  <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                    <span className="font-bold text-slate-800 sm:min-w-[130px]">🔑 Active Grants:</span>
                     <span>Shows every approved access key, live countdown timers, and instant emergency revocation.</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-slate-800 min-w-[120px]">🏭 Plant Assets:</span>
+                  <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                    <span className="font-bold text-slate-800 sm:min-w-[130px]">🏭 Plant Assets:</span>
                     <span>The 4 plant machines (pumps, screens, chlorine dosing) and their risk classifications.</span>
                   </li>
-                  <li className="flex items-start gap-2">
-                    <span className="font-bold text-slate-800 min-w-[120px]">📜 Audit Trail:</span>
+                  <li className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                    <span className="font-bold text-slate-800 sm:min-w-[130px]">📜 Audit Trail:</span>
                     <span>The tamper-proof "flight recorder" that permanently records every single action and rejection.</span>
                   </li>
                 </ul>

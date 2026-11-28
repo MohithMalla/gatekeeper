@@ -13,11 +13,17 @@ import {
   ExternalLink,
   BookOpen,
   HelpCircle,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { SystemGuideModal } from './SystemGuideModal';
 
-export const Sidebar: React.FC = () => {
+interface SidebarProps {
+  mobileOpen?: boolean;
+  onCloseMobile?: () => void;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onCloseMobile }) => {
   const { user, logout, isSupervisor, isAdmin, isVendor } = useAuth();
   const [isGuideOpen, setIsGuideOpen] = useState(false);
 
@@ -63,25 +69,36 @@ export const Sidebar: React.FC = () => {
     (item) => user && item.roles.includes(user.role)
   );
 
-  return (
-    <aside className="w-64 bg-slate-950 text-slate-300 flex flex-col border-r border-slate-800/80 shrink-0">
+  const renderSidebarContent = (isMobile: boolean = false) => (
+    <>
       {/* Brand Header */}
-      <div className="h-16 flex items-center px-6 gap-3 border-b border-slate-800/80">
-        <div className="h-9 w-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-          <ShieldCheck className="h-5 w-5" />
-        </div>
-        <div>
-          <div className="flex items-center gap-1.5">
-            <span className="font-extrabold text-white tracking-tight text-base">GATEKEEPER</span>
+      <div className="h-16 flex items-center justify-between px-5 sm:px-6 border-b border-slate-800/80 shrink-0">
+        <div className="flex items-center gap-3">
+          <div className="h-9 w-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <ShieldCheck className="h-5 w-5" />
           </div>
-          <p className="text-[10px] text-slate-400 font-medium tracking-wider uppercase">
-            KVWB Access Control
-          </p>
+          <div>
+            <div className="flex items-center gap-1.5">
+              <span className="font-extrabold text-white tracking-tight text-base">GATEKEEPER</span>
+            </div>
+            <p className="text-[10px] text-slate-400 font-medium tracking-wider uppercase">
+              KVWB Access Control
+            </p>
+          </div>
         </div>
+        {isMobile && (
+          <button
+            onClick={onCloseMobile}
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            aria-label="Close navigation"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        )}
       </div>
 
       {/* Role / Org Pill */}
-      <div className="px-5 pt-5 pb-3">
+      <div className="px-4 sm:px-5 pt-4 pb-2 shrink-0">
         <div className="p-3 rounded-lg bg-slate-900 border border-slate-800">
           <div className="flex items-center justify-between text-xs mb-1">
             <span className="text-slate-400 font-medium">Session Role</span>
@@ -116,8 +133,13 @@ export const Sidebar: React.FC = () => {
           <NavLink
             key={item.path}
             to={item.path}
+            onClick={() => {
+              if (isMobile && onCloseMobile) {
+                onCloseMobile();
+              }
+            }}
             className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+              `flex items-center gap-3 px-3 py-2.5 sm:py-2 rounded-lg text-sm font-medium transition-colors ${
                 isActive
                   ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold'
                   : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/60'
@@ -135,8 +157,11 @@ export const Sidebar: React.FC = () => {
         {/* Quick System Guide Pill */}
         <div className="pt-4 px-1">
           <button
-            onClick={() => setIsGuideOpen(true)}
-            className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-950/80 to-slate-900 border border-emerald-500/30 text-emerald-300 hover:text-white hover:border-emerald-400/50 flex items-center justify-between text-xs font-semibold shadow-xs transition-all group"
+            onClick={() => {
+              if (isMobile && onCloseMobile) onCloseMobile();
+              setIsGuideOpen(true);
+            }}
+            className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-950/80 to-slate-900 border border-emerald-500/30 text-emerald-300 hover:text-white hover:border-emerald-400/50 flex items-center justify-between text-xs font-semibold shadow-xs transition-all group cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <BookOpen className="h-4 w-4 text-emerald-400 group-hover:scale-110 transition-transform" />
@@ -148,10 +173,10 @@ export const Sidebar: React.FC = () => {
       </nav>
 
       {/* Footer / User Profile & Logout */}
-      <div className="p-4 border-t border-slate-800/80 bg-slate-950/60">
+      <div className="p-4 border-t border-slate-800/80 bg-slate-950/60 shrink-0">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="h-8 w-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 text-xs font-bold uppercase">
+            <div className="h-8 w-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-slate-300 text-xs font-bold uppercase shrink-0">
               {user?.full_name?.charAt(0) || 'U'}
             </div>
             <div className="min-w-0">
@@ -162,14 +187,40 @@ export const Sidebar: React.FC = () => {
           <button
             onClick={() => logout()}
             title="Sign out of GateKeeper"
-            className="p-1.5 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-md transition-colors"
+            className="p-1.5 text-slate-400 hover:text-red-400 hover:bg-red-500/10 rounded-md transition-colors shrink-0"
           >
             <LogOut className="h-4 w-4" />
           </button>
         </div>
       </div>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop Sidebar (visible on lg and above) */}
+      <aside className="hidden lg:flex w-64 bg-slate-950 text-slate-300 flex-col border-r border-slate-800/80 shrink-0 h-screen sticky top-0">
+        {renderSidebarContent(false)}
+      </aside>
+
+      {/* Mobile Drawer (visible on < lg) */}
+      <div
+        className={`fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs lg:hidden transition-opacity duration-200 ${
+          mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={onCloseMobile}
+        aria-hidden={!mobileOpen}
+      />
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-slate-950 text-slate-300 flex flex-col border-r border-slate-800 shadow-2xl lg:hidden transform transition-transform duration-200 ease-in-out ${
+          mobileOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
+        aria-label="Mobile Navigation"
+      >
+        {renderSidebarContent(true)}
+      </aside>
 
       <SystemGuideModal isOpen={isGuideOpen} onClose={() => setIsGuideOpen(false)} />
-    </aside>
+    </>
   );
 };
